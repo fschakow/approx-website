@@ -38,7 +38,7 @@ ${base?`<link rel="canonical" href="${base}"><meta property="og:url" content="${
 <div><h2>${problem[0]}</h2>${problem.slice(1,-1).map(t=>'<p>'+t+'</p>').join('')}</div>
 <div class="diagram" aria-hidden="true"><img src="${i.drawing}" alt="" width="660" height="570"></div>
 <p class="bridge">${problem.at(-1)}</p></section>
-<section id="process"><div class="wrap space"><h2>${how[0]}</h2><p>${how[1]}</p>
+<section id="process"><div class="wrap space"><h2>${how[0]}</h2>
 <ol>${steps.map(([t,p],j)=>`<li><span>0${j+1}</span><h3>${t}</h3><p>${p}</p></li>`).join('\n')}</ol></div></section>
 <section id="questions" class="wrap space"><h2>${config.questions}</h2><div>
 ${faq.map(([q,a],j)=>`<details${j?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
