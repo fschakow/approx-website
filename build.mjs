@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {readFileSync as read, writeFileSync as write, mkdirSync, cpSync,rmSync} from 'node:fs'
 const config=JSON.parse(read('site.config.json','utf8'))
 const {images:i,colors,calendlyUrl:url,contactEmail:email,customDomain:domain,problem,steps,process:how,faq,final}=config
@@ -49,7 +50,9 @@ ${faq.map(([q,a],j)=>`<details${j?'':' open'}><summary>${q}</summary><p>${a}</p>
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')
 cpSync('assets','dist/assets',{recursive:true})
-write('dist/index.html',html)
+const stylesheet='style-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css'
+write('dist/index.html',html.replace('href="style.css"','href="'+stylesheet+'"'))
+write('dist/'+stylesheet,css)
 write('dist/style.css',css)
 if(domain)write('dist/CNAME',domain)
 if(preview){
