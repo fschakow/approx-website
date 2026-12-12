@@ -10,7 +10,8 @@ assert.equal(hrefs.filter(h=>h===c.calendlyUrl).length,4)
 if(c.contactEmail) for(const tag of ['header','footer']){
  const section=html.split(`<${tag} `)[1].split(`</${tag}>`)[0]
  assert(section.includes(`href="${c.calendlyUrl}"`))
- assert(section.indexOf(`href="mailto:${c.contactEmail}"`)>section.indexOf(`href="${c.calendlyUrl}"`))
+ const contactIndex=section.indexOf(`href="mailto:${c.contactEmail}"`)
+ assert(contactIndex>=0 && contactIndex<section.indexOf(`href="${c.calendlyUrl}"`))
 }
 assert(!html.includes('target='))
 for(const h of hrefs.filter(h=>h.startsWith('#'))) assert(html.includes('id="'+h.slice(1)+'"'))
