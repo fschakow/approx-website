@@ -4,7 +4,7 @@
   "contactEmail": "",
   "customDomain": "",
   "title": "Approx | Industrial sales for food equipment manufacturers",
-  "description": "We connect you with Technical Directors and Plant Managers at food manufacturing plants so your team can start new conversations and get invited to quote.",
+  "description": "We help industrial manufacturers get in touch with with relevant decision makers at new food manufacturing plants.",
   "colors": {
     "navy": "#031D46",
     "white": "#FFFFFF",
@@ -37,12 +37,10 @@
   "label": "For industrial manufacturers serving the food industry",
   "headline": "We help industrial sales teams\nget into new plants.",
   "problem": [
-    "Who gets the call when a plant needs a new line?",
-    "Imagine a bakery planning to replace its packaging line. The Plant Manager already knows two suppliers. Both have equipment running on site. Both get a call.",
-    "Your machine might fit the available space, handle the required throughput and cut changeover time. But if nobody at the plant knows you, you may never see the request for quotation.",
-    "That’s what makes industrial sales different. Equipment is expensive, production downtime matters and the people making the decision need to trust the supplier.",
-    "Trade shows and referrals can give you that first introduction. What happens when the plants you want to reach never visit your stand?",
-    "More traffic and clicks won’t tell you who’s planning the upgrade. We help you start a conversation with the people responsible for the line while there’s still time to be considered."
+    "It doesn’t matter how good your products are if nobody knows you exist.",
+    "You might have the perfect solution for a plant’s production challenges. But if the people responsible for solving them aren’t aware of your products, you’re not gonna be considered when the next project comes around.",
+    "We know industrial sales are different. Sales cycles can be long, purchasing decisions often involve multiple people, and when you’re dealing with expensive equipment, technical requirements and trust are central to the buying process.",
+    "That’s why we focus on identifying the right companies, reaching the right decision-makers and approaching them with a message that’s relevant to their production."
   ],
   "process": [
     "How it works",
