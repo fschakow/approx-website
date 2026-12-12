@@ -1,7 +1,7 @@
 {
   "name": "Approx",
   "calendlyUrl": "https://calendly.com/frederikschakow/discovery",
-  "contactEmail": "",
+  "contactEmail": "fschakow@approx-leads.com",
   "customDomain": "",
   "title": "Approx | Industrial sales for food equipment manufacturers",
   "description": "We help industrial manufacturers get in touch with with relevant decision makers at new food manufacturing plants.",
@@ -31,7 +31,8 @@
     ]
   ],
   "skip": "Skip to content",
-  "back": "Back to top",
+  "contact": "Contact",
+  "shortBook": "Book a call",
   "book": "Book a 15-minute call",
   "secondary": "How we help",
   "label": "For industrial manufacturers serving the food industry",

@@ -7,6 +7,8 @@ if(!/^https:\/\/calendly\.com\/[\w-]+\/[\w-]+\/?$/.test(url) && (!preview||url))
 const base=domain?'https://'+domain+'/':process.env.SITE_URL?.replace(/\/?$/,'/')||''
 const logo=`<a class="brand" href="#top"><img width="44" height="44" src="${i.mark}" alt="">${config.name}</a>`
 const book=url?`<a class="btn" href="${url}">${config.book}</a>`:`<details><summary>${config.book}</summary><p>${config.notice}</p></details>`
+const contact=email?`<a class="btn contact" href="mailto:${email}">${config.contact}</a>`:''
+const buttons=`<div class="contact-actions">${url?`<a class="btn" href="${url}"><span class="full-book">${config.book}</span><span class="short-book">${config.shortBook}</span></a>`:book}${contact}</div>`
 const css=':root{'+Object.entries(colors).map(([k,v])=>'--'+k+':'+v).join(';')+'}\n'+read('style.css','utf8')
 const html=`<!doctype html>
 <html lang="en"><head>
@@ -23,7 +25,7 @@ ${base?`<link rel="canonical" href="${base}"><meta property="og:url" content="${
 </head>
 <body id="top">
 <a class="skip" href="#main">${config.skip}</a>
-<header class="wrap">${logo}<nav>${config.nav.map(([label,link])=>`<a href="${link}">${label}</a>`).join('')}${book}</nav></header>
+<header class="wrap">${logo}<nav>${config.nav.map(([label,link])=>`<a href="${link}">${label}</a>`).join('')}${buttons}</nav></header>
 <main id="main">
 <section class="hero"><picture>
 <source media="(max-width:680px)" srcset="${i.small}" type="image/webp">
@@ -45,7 +47,7 @@ ${faq.map(([q,a],j)=>`<details${j?'':' open'}><summary>${q}</summary><p>${a}</p>
 </div></section>
 <section class="closing"><div class="wrap"><div><h2>${final[0]}</h2><p>${final[1]}</p></div>${book}</div></section>
 </main>
-<footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${config.name}</small>${email?`<a href="mailto:${email}">${email}</a>`:''}<a href="#top">${config.back}</a></footer>
+<footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${config.name}</small>${buttons}</footer>
 </body></html>`
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')

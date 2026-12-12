@@ -6,7 +6,12 @@ import assert from 'node:assert/strict'
 const c=JSON.parse(read('site.config.json'))
 const html=read('dist/index.html','utf8'),css=read('dist/style.css','utf8')
 const hrefs=Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g),m=>m[1])
-assert.equal(hrefs.filter(h=>h===c.calendlyUrl).length,3)
+assert.equal(hrefs.filter(h=>h===c.calendlyUrl).length,4)
+if(c.contactEmail) for(const tag of ['header','footer']){
+ const section=html.split(`<${tag} `)[1].split(`</${tag}>`)[0]
+ assert(section.includes(`href="${c.calendlyUrl}"`))
+ assert(section.indexOf(`href="mailto:${c.contactEmail}"`)>section.indexOf(`href="${c.calendlyUrl}"`))
+}
 assert(!html.includes('target='))
 for(const h of hrefs.filter(h=>h.startsWith('#'))) assert(html.includes('id="'+h.slice(1)+'"'))
 for(const [,p] of (html+css).matchAll(/(?:srcset="|src="|href="|url\()([^")]+)/g)){
@@ -25,4 +30,4 @@ try{
  assert.notEqual(test.status,0)
  assert.match(test.stderr,/Calendly event URL/)
 }finally{rmSync(dir,{recursive:true})}
-console.log('PASS: subpath, local resources, section targets, three booking links, FAQ defaults, motion rule, missing-URL guard')
+console.log('PASS: subpath, local resources, section targets, four booking links and contact links, FAQ defaults, motion rule, missing-URL guard')
